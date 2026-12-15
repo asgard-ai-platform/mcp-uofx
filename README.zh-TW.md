@@ -19,7 +19,7 @@ UOF X Total Solution 的 Model Context Protocol 伺服器。它將精選 UOF X A
 - **stdio 與 SSE 傳輸模式**，可用於本機 MCP client 與 HTTP 型整合
 - **Public-safe 設定方式**，透過環境變數與 `.env.example` 管理設定
 
-## 工具
+## 工具（23）
 
 所有工具名稱都使用 `uofx_custom_` 前綴註冊。
 
@@ -36,7 +36,13 @@ UOF X Total Solution 的 Model Context Protocol 伺服器。它將精選 UOF X A
 
 ## 快速開始
 
-### Clone 並安裝
+### 安裝
+
+```bash
+pip install mcp-uofx
+```
+
+本機開發：
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-uofx.git
@@ -48,28 +54,28 @@ uv sync
 
 ```bash
 cp .env.example .env
-# 編輯 .env，填入你的 UOF X 憑證與服務網址
+# Edit .env with your UOF X credentials and service URL
 ```
 
 環境變數：
 
 | 變數 | 說明 |
 |------|------|
-| `UOFX_BASE_URL` | UOF X instance 的 base URL |
+| `UOFX_BASE_URL` | UOF X 服務的 Base URL |
 | `UOFX_API_KEY` | API Key 模式使用的 API key |
-| `UOFX_CORP_CODE` | API Key request 使用的公司代碼 |
-| `UOFX_DEV_MODE` | `true` 使用 API Key 模式；`false` 則在可用時使用 OAuth credentials |
-| `UOFX_VERIFY_SSL` | `true` 啟用嚴格 SSL 驗證 |
+| `UOFX_CORP_CODE` | API Key 請求所帶的公司代碼 |
+| `UOFX_DEV_MODE` | `true` 使用 API Key 模式；`false` 則在有 OAuth 憑證時使用 OAuth |
+| `UOFX_VERIFY_SSL` | `true` 啟用嚴格的 SSL 驗證 |
 | `OAUTH_CLIENT_ID` | OAuth 模式使用的 client ID |
 | `OAUTH_CLIENT_SECRET` | OAuth 模式使用的 client secret |
-| `MCP_SSE_HOST` | SSE server host |
-| `MCP_SSE_PORT` | SSE server port |
+| `MCP_SSE_HOST` | SSE server 的主機位址 |
+| `MCP_SSE_PORT` | SSE server 的連接埠 |
 
-詳細設定請參考 [docs/configuration.md](docs/configuration.md)。
+詳細說明請見 [docs/configuration.md](docs/configuration.md)。
 
 ### 執行
 
-Stdio 模式：
+stdio 模式：
 
 ```bash
 uv run mcp-uofx
@@ -81,7 +87,7 @@ SSE 模式：
 uv run mcp-uofx-sse
 ```
 
-OAuth 登入工具：
+OAuth 登入輔助工具：
 
 ```bash
 uv run mcp-uofx-login
@@ -89,7 +95,7 @@ uv run mcp-uofx-login --status
 uv run mcp-uofx-login --logout
 ```
 
-### Claude Desktop 整合
+### 搭配 Claude Desktop 使用
 
 設定範例：
 
@@ -105,7 +111,21 @@ uv run mcp-uofx-login --logout
 }
 ```
 
-更多範例請參考 [examples/](examples/)。
+更多範例請見 [examples/](examples/)。
+
+### 搭配 Claude Code 使用
+
+安裝套件並設定環境變數後，新增 stdio MCP server：
+
+```bash
+claude mcp add uofx -- mcp-uofx
+```
+
+本機 checkout 請在儲存庫目錄下透過 `uv` 執行：
+
+```bash
+claude mcp add uofx -- uv --directory /path/to/mcp-uofx run mcp-uofx
+```
 
 ## 使用範例
 
